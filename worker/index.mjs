@@ -187,6 +187,7 @@ async function initialize(db){
   for(const sql of schema) await db.prepare(sql).run();
   if(!(await db.prepare('SELECT id FROM push_identity WHERE id=1').first())){
     const pair=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign','verify']);
+    if (!('privateKey' in pair)) throw Error('Expected signing key pair');
     const key=JSON.stringify(await crypto.subtle.exportKey('jwk',pair.privateKey));
     await db.prepare('INSERT OR IGNORE INTO push_identity(id,jwk) VALUES(1,?)').bind(key).run();
   }
