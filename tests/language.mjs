@@ -131,11 +131,12 @@ assert.equal(open("/?lang=ko").isKorean(),true);
 console.log("Korean UI, links, language switching and all 30 KRV passages with 243 verses passed.");
 
 import { kougoPassages, japaneseLetters } from "../mailbox-ja.js";
-const ja = open("/ja");
+const ja = open("/jp");
+assert.equal(open("/?lang=ja").location.pathname, "/jp");
 assert.equal(ja.document.title,"祈りのポスト");
 assert.equal(ja.copy.data,"祈りのバックアップ");
 assert.equal(ja.ui("馬太福音"),"マタイによる福音書");
-assert.equal(open("/ja/index.html").isJapanese(),true);
+assert.equal(open("/jp/index.html").isJapanese(),true);
 assert.match(ja.t("mailboxNote"), /口語訳/);
 assert.deepEqual(Object.keys(kougoPassages).sort(),Object.keys(passages).sort());
 assert.deepEqual(Object.keys(japaneseLetters).sort(),Object.keys(passages).sort());
@@ -155,7 +156,7 @@ assert.match(kougoPassages["MAT/6:5-15"][8][1],/悪しき者からお救いく�
 ja.selector.value="ko"; ja.selector.change();
 assert.equal(ja.copy.data,"기도 백업");
 ja.selector.value="ja"; ja.selector.change();
-assert.equal(ja.location.pathname,"/ja");
+assert.equal(ja.location.pathname,"/jp");
 assert.equal(open("/").isJapanese(),true);
 prefs.clear();
 assert.equal(open("/?lang=ja").isJapanese(),true);
@@ -194,7 +195,7 @@ console.log("Thai UI, switching, launch and all 30 passages with 243 verses pass
 
 for (const [path, letters, unexpected] of [
   ["/ko", koreanLetters, /[ก-ฮぁ-んァ-ン一-龥]/u],
-  ["/ja", japaneseLetters, /[ก-ฮ가-힣]/u],
+  ["/jp", japaneseLetters, /[ก-ฮ가-힣]/u],
   ["/th", thaiLetters, /[가-힣ぁ-んァ-ン一-龥]/u],
 ]) {
   const locale = open(path);
@@ -227,7 +228,7 @@ assert.equal(noteFor("MAT/7:1-5")[3], "當你想責怪人哋嘅時候，先檢�
 assert.equal(koreanLetters["JHN/14:15-21"], "내가 네 곁에 있어. 널 혼자 두지 않을게.");
 assert.equal(japaneseLetters["JHN/14:15-21"], "わたしは今もそばにいるよ。あなたをひとりにはしない。");
 assert.equal(thaiLetters["JHN/14:15-21"], "เรายังอยู่ข้าง ๆ ท่านนะ เราจะไม่ทิ้งท่านไว้ลำพัง");
-for (const [slug,language] of Object.entries({hk:'yue-Hant-HK','zh-hant':'zh-Hant','zh-hans':'zh-Hans',en:'en',ko:'ko',ja:'ja',th:'th'})){
+for (const [slug,language] of Object.entries({hk:'yue-Hant-HK','zh-hant':'zh-Hant','zh-hans':'zh-Hans',en:'en',ko:'ko',jp:'ja',th:'th'})){
   for(const suffix of ['', '/', '/index.html']){
     const selected=open('/'+slug+suffix);
     assert.equal(selected.document.documentElement.lang,language);

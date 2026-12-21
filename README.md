@@ -2,7 +2,7 @@
 
 [pray.cingaryee.com](https://pray.cingaryee.com)
 
-[廣東話](https://pray.cingaryee.com/hk/) · [繁體中文](https://pray.cingaryee.com/zh-hant/) · [简体中文](https://pray.cingaryee.com/zh-hans/) · [English](https://pray.cingaryee.com/en/) · [한국어](https://pray.cingaryee.com/ko/) · [日本語](https://pray.cingaryee.com/ja/) · [ไทย](https://pray.cingaryee.com/th/)
+[廣東話](https://pray.cingaryee.com/hk/) · [繁體中文](https://pray.cingaryee.com/zh-hant/) · [简体中文](https://pray.cingaryee.com/zh-hans/) · [English](https://pray.cingaryee.com/en/) · [한국어](https://pray.cingaryee.com/ko/) · [日本語](https://pray.cingaryee.com/jp/) · [ไทย](https://pray.cingaryee.com/th/)
 
 禱告和自訂提醒文字只保存在裝置上。更換網址或裝置前，請先在原有信箱匯出備份，並在新信箱匯入。每日提醒需在新網址重新開啟。
 

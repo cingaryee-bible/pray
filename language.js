@@ -5,7 +5,7 @@ window.amenLanguage = (() => {
   const written = "zh-Hant";
   const cantonese = "yue-Hant-HK";
   const simplified = "zh-Hans";
-  const paths = { th: "/th", ja: "/ja", ko: "/ko", en: "/en", [simplified]: "/zh-hans", [cantonese]: "/hk", [written]: "/zh-hant" };
+  const paths = { th: "/th", ja: "/jp", ko: "/ko", en: "/en", [simplified]: "/zh-hans", [cantonese]: "/hk", [written]: "/zh-hant" };
   const path = location.pathname.replace(/\/(?:index\.html)?$/, "");
   const linkedLanguage = Object.keys(paths).find(id => paths[id] === path);
   const launchLanguage = new URLSearchParams(location.search).get("lang");

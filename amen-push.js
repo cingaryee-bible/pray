@@ -17,7 +17,7 @@ self.addEventListener('notificationclick',event=>{
     const tabs=await self.clients.matchAll({type:'window',includeUncontrolled:true});
     for (const tab of tabs) {
       const u=new URL(tab.url);
-      if(u.origin===self.location.origin && /^\/(?:hk\/?|th\/?|ja\/?|ko\/?|en\/?|zh-han[ts]\/?)?(?:index\.html)?$/.test(u.pathname)) return tab.focus();
+      if(u.origin===self.location.origin && /^\/(?:hk\/?|th\/?|jp\/?|ko\/?|en\/?|zh-han[ts]\/?)?(?:index\.html)?$/.test(u.pathname)) return tab.focus();
     }
     return self.clients.openWindow('/');
   })());
