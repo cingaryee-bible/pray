@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="ko" data-style="sky">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-visual">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="禱告信箱">
+  <meta name="theme-color" content="#e1f2ff">
+  <meta name="description" content="禱告信箱是你的私人禱告日記。像傳訊息一樣，把想跟耶穌說的話寫下來。">
+  <title>禱告信箱</title>
+  <link rel="icon" href="/favicon.ico?v=2" sizes="16x16 32x32 48x48">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" sizes="180x180">
+  <link rel="manifest" href="/manifest.webmanifest?v=mailbox-1">
+  <script src="/recipient.js?v=review-1"></script>
+  <script src="/wallpaper.js?v=framing-sliders"></script>
+  <script src="/appearance.js?v=en-1"></script>
+  <link rel="stylesheet" href="/styles.css?v=th-1">
+  <link rel="stylesheet" href="/mailbox.css?v=th-1">
+  <script src="/english.js?v=letters-voice-4" defer></script>
+  <script src="/korean.js?v=personal-1" defer></script>
+  <script src="/japanese.js?v=personal-1" defer></script>
+  <script src="/thai.js?v=personal-1" defer></script>
+  <script src="/language.js?v=pray-1" defer></script>
+  <script src="/vault.js?v=1" defer></script>
+  <script src="/prayer.js?v=review-1" defer></script>
+  <link rel="stylesheet" href="/daily.css?v=2">
+  <script src="/reminder-store.js?v=1" defer></script>
+  <script src="/daily.js?v=pray-1" defer></script>
+  <script src="/scroll-hint.js" defer></script>
+  <script src="/journal.js?v=th-1" defer></script>
+  <script src="/mailbox.js?v=personal-2" type="module"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-instagram" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.9">
+        <rect x="2.5" y="2.5" width="19" height="19" rx="5.6"/>
+        <circle cx="12" cy="12" r="4.55"/>
+      </g>
+      <circle cx="17.75" cy="6.25" r="1.22" fill="currentColor"/>
+    </symbol>
+    <symbol id="icon-cross" viewBox="0 0 24 24">
+      <path d="M12 3v18M5.5 9h13" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-bell" viewBox="0 0 24 24">
+      <path d="M5.5 10a6.5 6.5 0 1 1 13 0c0 4.6 2.2 5.2 2.2 7H3.3c0-1.8 2.2-2.4 2.2-7ZM10 20a2.6 2.6 0 0 0 4 0M12 2v1.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-star" viewBox="0 0 24 24">
+      <path d="m12 2 3.1 6.4 7 .95-5.1 4.98 1.2 7L12 18l-6.2 3.33 1.2-7-5.1-4.98 7-.95Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-help" viewBox="0 0 24 24">
+      <path d="M7.7 8a4.35 4.35 0 0 1 8.65.6c0 3.4-4.35 3.6-4.35 6.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.3"/>
+      <circle cx="12" cy="19.5" r="1.45" fill="currentColor"/>
+    </symbol>
+    <symbol id="icon-edit" viewBox="0 0 24 24">
+      <path d="m14.5 5.5 4 4M4 20l4.5-1L20 7.5a2.8 2.8 0 0 0-4-4L4.5 15Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-lock" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/>
+      </g>
+    </symbol>
+    <symbol id="icon-send" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 3 15 21l-4-8-8-4 18-6ZM21 3 11 13"/>
+      </g>
+    </symbol>
+    <symbol id="icon-read" viewBox="0 0 24 16">
+      <path d="m1.8 8.5 3.7 3.7 8.6-8.6m-3 6.6 2.1 2 8.6-8.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-backup" viewBox="0 0 24 24">
+      <path d="M4 10h16v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Zm-1-6h18v6H3Zm7 10h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-more" viewBox="0 0 24 24">
+      <g fill="currentColor"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></g>
+    </symbol>
+    <symbol id="icon-appearance" viewBox="0 0 24 24">
+      <path d="M12 2.75 14.7 9.3l6.55 2.7-6.55 2.7L12 21.25 9.3 14.7 2.75 12 9.3 9.3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-menu" viewBox="0 0 24 24">
+      <path d="M5 8h14M5 16h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-home-screen" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+        <rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M8 12h8m-4-4v8"/>
+      </g>
+    </symbol>
+    <symbol id="icon-share" viewBox="0 0 24 24">
+      <path d="M12 15V3m-3 3 3-3 3 3M8 9H5v12h14V9h-3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-browser-more" viewBox="0 0 24 24">
+      <g fill="currentColor"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></g>
+    </symbol>
+    <symbol id="icon-about" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+        <circle cx="12" cy="12" r="8.5"/>
+        <path d="M12 11v5M12 8h.01" />
+      </g>
+    </symbol>
+    <symbol id="icon-envelope" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="5.5" width="18" height="13" rx="2.5"/>
+        <path d="m4 7 8 5.75L20 7"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <div class="page">
+    <div class="custom-wallpaper" aria-hidden="true"><div class="wallpaper-image"></div></div>
+    <header class="masthead">
+      <button type="button" class="menu-trigger" id="menu-button" aria-label="選單" aria-haspopup="dialog">
+        <svg aria-hidden="true"><use href="#icon-menu"/></svg>
+      </button>
+      <div class="recipient">
+        <button type="button" class="avatar recipient-avatar" id="recipient-avatar" data-edit-recipient aria-label="更換頭像及稱呼" aria-haspopup="dialog" aria-controls="recipient-dialog"><svg aria-hidden="true"><use href="#icon-cross"/></svg></button>
+        <div class="recipient-caption">
+          <h1 id="recipient">耶穌</h1>
+          <button type="button" class="recipient-edit" id="recipient-edit" data-edit-recipient aria-label="編輯頭像及稱呼" aria-haspopup="dialog" aria-controls="recipient-dialog"><svg aria-hidden="true"><use href="#icon-edit"/></svg></button>
+        </div>
+      </div>
+      <button type="button" class="mailbox-trigger" id="mailbox-button" aria-label="祂曾說信箱" aria-haspopup="dialog" aria-controls="mailbox-dialog">
+        <svg aria-hidden="true"><use href="#icon-envelope"/></svg>
+      </button>
+    </header>
+
+    <main class="journal">
+      <section class="chat" aria-labelledby="recipient">
+        <div class="chat-scroll" id="chat-scroll" role="region" aria-label="禱告記錄" tabindex="0">
+          <div class="timeline" id="timeline">
+            <div class="date-divider" id="empty-date">今日</div>
+            <div class="welcome" id="welcome">
+              <div class="welcome-art" aria-hidden="true">
+                <svg class="welcome-bubbles" viewBox="0 0 104 90" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                  <defs>
+                    <linearGradient id="welcome-paper" x1="0%" y1="0%" x2="85%" y2="100%">
+                      <stop stop-color="var(--surface)"/>
+                      <stop offset="1" stop-color="var(--bubble)"/>
+                    </linearGradient>
+                  </defs>
+                  <g transform="rotate(-6 52 45)" stroke="currentColor">
+                    <path d="M30 14C41 12 66 12 75 14C84 16 89 23 89 34V48C89 59 83 66 72 68C62 69 51 68 43 69C37 70 30 77 24 79L26 66C17 63 13 57 13 47V35C13 23 18 16 30 14Z" fill="url(#welcome-paper)" stroke-width="2.4"/>
+                    <path d="M28 48C34 49 42 41 47 33C51 26 48 23 44 27C39 32 35 47 40 49C44 51 51 42 54 41C57 40 51 48 55 48C58 48 62 43 65 44C68 45 69 46 74 43" stroke-width="2.7"/>
+                  </g>
+                </svg>
+              </div>
+              <h2>今日，想同耶穌講咩？</h2>
+              <p data-i18n="intro">一句感恩、一個掛念，都可以寫低。</p>
+              <button type="button" class="starter" id="starter">用「親愛的耶穌，」開頭</button>
+              <button type="button" class="gentle-link" data-guide data-i18n="guide">我唔知點祈禱</button>
+            </div>
+            <ol class="prayers" id="prayers" aria-label="已記下的禱告" hidden></ol>
+          </div>
+        </div>
+
+        <footer class="composer">
+          <button type="button" class="guide-trigger" data-guide data-i18n-label="guide" aria-label="我唔知點祈禱" title="我唔知點祈禱" aria-haspopup="dialog" aria-controls="guide">
+            <svg aria-hidden="true"><use href="#icon-help"/></svg>
+          </button>
+          <div id="letter-reply" hidden>
+            <div id="reply-preview"></div>
+            <button type="button" id="cancel-reply" aria-label="取消回覆">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+          <form class="composer-form" id="composer-form">
+            <label class="sr-only" for="prayer-text">寫下你的禱告</label>
+            <textarea id="prayer-text" rows="1" placeholder="寫下你的禱告⋯" enterkeyhint="enter" autocomplete="off"></textarea>
+            <button type="submit" class="send" id="send" disabled aria-label="送出禱告">
+              <svg aria-hidden="true"><use href="#icon-send"/></svg>
+            </button>
+          </form>
+          <button type="button" class="compose-note" id="compose-note" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#icon-lock"/></svg>禱告只保存在此瀏覽器</button>
+          <p class="compose-error" id="compose-error" role="alert" hidden></p>
+          <span class="sr-only" id="announcement" role="status"></span>
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="action-dialog mailbox-dialog" id="mailbox-dialog" aria-labelledby="mailbox-title" aria-describedby="mailbox-note">
+    <header class="mailbox-header">
+      <div>
+        <h2 id="mailbox-title">祂曾說</h2>
+        <p id="mailbox-note" data-i18n="mailboxNote">每封信都係按福音書嘅經文，用耶穌嘅口吻寫畀你嘅。打開封信，再撳「閱讀經文」，就可以睇到《和合本修訂版》成段經文。</p>
+      </div>
+      <form method="dialog">
+        <button class="mailbox-close" aria-label="關閉信箱" autofocus>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        </button>
+      </form>
+    </header>
+    <div class="mailbox-body" id="mailbox-body">
+      <section class="mailbox-draw" aria-label="隨機抽信">
+        <div class="mailbox-envelope" id="mailbox-envelope" aria-hidden="true">
+          <span class="mailbox-envelope-back"></span>
+          <span class="mailbox-envelope-flap"></span>
+          <span class="mailbox-envelope-paper"></span>
+          <span class="mailbox-envelope-front"></span>
+          <span class="mailbox-envelope-seal"><svg><use href="#icon-cross"/></svg></span>
+        </div>
+        <button type="button" class="dialog-close mailbox-draw-button" id="mailbox-draw">隨機打開一封信</button>
+        <article class="mailbox-paper" id="mailbox-result" data-i18n-label="drawnLetter" aria-label="抽到嘅信" hidden>
+          <p class="mailbox-message" id="mailbox-message"></p>
+          <div id="mailbox-drawn-scripture"></div>
+        </article>
+        <span class="sr-only" id="mailbox-announcement" role="status"></span>
+      </section>
+      <section class="mailbox-list" aria-labelledby="mailbox-list-title">
+        <h3 id="mailbox-list-title">全部 30 封信</h3>
+        <div id="mailbox-letters"></div>
+      </section>
+    </div>
+  </dialog>
+
+  <dialog class="action-dialog preferences-dialog" id="recipient-dialog" aria-labelledby="recipient-title">
+    <header class="preferences-dialog-header">
+      <h2 id="recipient-title">頭像及稱呼</h2>
+      <form method="dialog"><button class="dialog-close">完成</button></form>
+    </header>
+    <div class="preferences-dialog-body">
+      <fieldset class="appearance-group"><legend>頭像</legend><div class="avatar-choices" id="avatar-choices"></div></fieldset>
+      <fieldset class="appearance-group"><legend>Artist Gallery</legend><div class="artist-choices" id="artist-choices"></div></fieldset>
+      <fieldset class="appearance-group"><legend>稱呼</legend><div class="name-choices" id="name-choices"></div></fieldset>
+      <p class="dialog-feedback" id="recipient-feedback" role="status"></p>
+    </div>
+  </dialog>
+
+  <dialog class="action-dialog preferences-dialog" id="daily-dialog" aria-labelledby="daily-title">
+    <header class="preferences-dialog-header">
+      <h2 id="daily-title">每日提醒</h2>
+      <form method="dialog"><button class="dialog-secondary" autofocus>關閉</button></form>
+    </header>
+    <div class="preferences-dialog-body">
+      <div class="daily-install">
+        <p id="daily-install-note">如使用 iPhone 或 iPad，請先將「禱告信箱」加入主畫面，才能收到每日提醒。</p>
+        <button type="button" id="daily-home" class="dialog-secondary" hidden aria-haspopup="dialog" aria-controls="home-screen-dialog">點樣加到主畫面？</button>
+      </div>
+      <div class="daily-sample">
+        <div><span role="img" aria-label="每日提醒">🔔✨</span> <time id="daily-at"></time></div>
+        <strong id="daily-preview" aria-live="polite"></strong>
+      </div>
+      <form id="daily-form" autocomplete="off">
+        <label class="daily-clock">每日一次<input type="time" id="daily-clock" required value="21:00" aria-label="提醒時間"></label>
+        <p id="daily-zone"></p>
+        <fieldset id="daily-options">
+          <legend>提醒內容</legend>
+        </fieldset>
+        <div id="daily-entry" hidden>
+          <label class="sr-only" for="daily-text">自訂提醒內容</label>
+          <input id="daily-text" type="text" maxlength="80" autocomplete="off" aria-describedby="daily-privacy">
+        </div>
+        <p id="daily-privacy"></p>
+        <p id="daily-help" hidden></p>
+        <button type="submit" id="daily-save" class="dialog-close" disabled>開啟每日提醒</button>
+        <div class="daily-controls" hidden>
+          <button type="button" class="dialog-secondary" id="daily-test">發送測試通知</button>
+          <button type="button" class="dialog-secondary danger-text" id="daily-off">停用提醒</button>
+        </div>
+        <p class="dialog-feedback" id="daily-feedback" role="status"></p>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog class="action-dialog" id="settings-dialog" aria-labelledby="settings-title">
+    <div class="menu-scroll">
+      <h2 id="settings-title">選單</h2>
+      <div class="settings-options">
+        <button type="button" class="dialog-secondary" id="favorites-button" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#icon-star"/></svg>已收藏的禱告</button>
+        <button type="button" class="dialog-secondary" id="daily-button" aria-haspopup="dialog" aria-controls="daily-dialog"><svg aria-hidden="true"><use href="#icon-bell"/></svg>每日提醒</button>
+        <button type="button" class="dialog-secondary" id="appearance-button" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#icon-appearance"/></svg>外觀</button>
+        <button type="button" class="dialog-secondary" id="home-screen-button" aria-haspopup="dialog" aria-controls="home-screen-dialog"><svg aria-hidden="true"><use href="#icon-home-screen"/></svg>加到手機主頁</button>
+        <label class="dialog-secondary language-row">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+          語言
+          <select id="language" aria-label="語言">
+            <option value="yue-Hant-HK">繁體中文 - 廣東話</option>
+            <option value="zh-Hant">繁體中文</option>
+            <option value="zh-Hans" lang="zh-Hans">简体中文</option>
+            <option value="en" lang="en">English</option>
+            <option value="ko" lang="ko">한국어</option>
+            <option value="ja" lang="ja">日本語</option>
+            <option value="th" lang="th">ไทย</option>
+          </select>
+        </label>
+        <p class="dialog-feedback" id="language-feedback" role="status"></p>
+        <button type="button" class="dialog-secondary" data-security aria-haspopup="dialog"><svg aria-hidden="true"><use href="#icon-lock"/></svg>私隱保護</button>
+        <button type="button" class="dialog-secondary" data-lock hidden><svg aria-hidden="true"><use href="#icon-lock"/></svg>立即上鎖</button>
+        <button type="button" class="dialog-secondary" id="backup-button" aria-haspopup="dialog" aria-controls="backup-dialog"><svg aria-hidden="true"><use href="#icon-backup"/></svg>禱告備份</button>
+        <button type="button" class="dialog-secondary" id="copyright-button" aria-haspopup="dialog" aria-controls="copyright-dialog"><svg aria-hidden="true"><use href="#icon-about"/></svg>關於禱告信箱 / 版權</button>
+        <a class="dialog-secondary daily-readings" href="https://bible.cingaryee.com/" target="_blank" rel="noopener noreferrer">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+            <path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1Zm0 0v14"/>
+          </svg>
+          每日經課<span class="sr-only">（另開分頁）</span>
+        </a>
+      </div>
+      <form method="dialog" class="menu-footer">
+        <a class="instagram-link" href="https://www.instagram.com/cingaryee/" target="_blank" rel="noopener noreferrer" aria-label="毛毛聊 CinGaryee · Instagram @cingaryee（另開分頁）" title="毛毛聊 CinGaryee · Instagram @cingaryee"><svg aria-hidden="true"><use href="#icon-instagram"/></svg></a>
+        <button class="dialog-close">關閉</button>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog class="action-dialog preferences-dialog home-screen-dialog" id="home-screen-dialog" aria-labelledby="home-screen-title">
+    <header class="preferences-dialog-header">
+      <h2 id="home-screen-title">加到手機主頁</h2>
+      <form method="dialog"><button class="dialog-close" autofocus>關閉</button></form>
+    </header>
+    <div class="preferences-dialog-body">
+      <p>選擇你的手機，跟著圖示將「禱告信箱」加到主畫面。</p>
+
+      <details class="home-screen-platform">
+        <summary>iPhone <span>Safari</span></summary>
+        <ol class="home-screen-steps">
+          <li>
+            <div class="home-screen-example" aria-hidden="true">
+              <span class="home-screen-address">禱告信箱</span>
+              <span class="home-screen-highlight"><svg><use href="#icon-share"/></svg></span>
+            </div>
+            用 Safari 開啟本網站，點按工具列的「分享／共享」圖示。如果工具列顯示的是頁面選單，先打開它，再點「分享」。
+          </li>
+          <li>
+            <div class="home-screen-example" aria-hidden="true">
+              <span class="home-screen-highlight"><svg><use href="#icon-home-screen"/></svg>加至主畫面</span>
+            </div>
+            向下捲動分享選單，點「加至主畫面」（或「加入主畫面」）。找不到時，可在選單底部的「編輯動作」加入。
+          </li>
+          <li>
+            <div class="home-screen-example" aria-hidden="true">
+              <img src="/apple-touch-icon.png?v=2" width="32" height="32" alt="">
+              <span class="home-screen-address">禱告信箱</span>
+              <span class="home-screen-highlight">加入</span>
+            </div>
+            確認名稱後點「加入」。如有「開啟為網頁 App」選項，可按需要開啟。
+          </li>
+        </ol>
+      </details>
+
+      <details class="home-screen-platform">
+        <summary>Android <span>Chrome</span></summary>
+        <ol class="home-screen-steps">
+          <li>
+            <div class="home-screen-example" aria-hidden="true">
+              <span class="home-screen-address">禱告信箱</span>
+              <span class="home-screen-highlight"><svg><use href="#icon-browser-more"/></svg></span>
+            </div>
+            用 Chrome 開啟本網站，點按網址列旁的「更多」（⋮）。
+          </li>
+          <li>
+            <div class="home-screen-example" aria-hidden="true">
+              <span class="home-screen-highlight"><svg><use href="#icon-home-screen"/></svg>加到主畫面</span>
+            </div>
+            選「加到主畫面」或「安裝並建立捷徑」。部分版本會直接顯示「安裝應用程式」。
+          </li>
+          <li>
+            <div class="home-screen-example" aria-hidden="true">
+              <img src="/assets/icons/amen-192.png?v=2" width="32" height="32" alt="">
+              <span class="home-screen-address">禱告信箱</span>
+              <span class="home-screen-highlight">新增</span>
+            </div>
+            選「建立捷徑」後點「新增」，或點「安裝」並按畫面指示確認。
+          </li>
+        </ol>
+      </details>
+
+      <div class="home-screen-result">
+        <img src="/assets/icons/amen-192.png?v=2" width="48" height="48" alt="">
+        <p>完成後，回到手機主畫面，點按「禱告信箱」圖示即可開啟。</p>
+      </div>
+      <p class="home-screen-tip">如果你是在 WhatsApp 或其他 App 內開啟本網站，請先用 Safari 或 Chrome 開啟，再跟著上面的步驟操作。</p>
+      <div class="home-screen-sources">
+        <a href="https://support.apple.com/zh-hk/guide/iphone/iphea86e5236/ios" target="_blank" rel="noopener noreferrer">Apple 支援</a>
+        <a href="https://support.google.com/chrome/answer/15085120?co=GENIE.Platform%3DAndroid&amp;hl=zh-Hant" target="_blank" rel="noopener noreferrer">Chrome 說明</a>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="action-dialog preferences-dialog copyright-dialog" id="copyright-dialog" aria-labelledby="copyright-title">
+    <header class="preferences-dialog-header">
+      <h2 id="copyright-title">關於禱告信箱 / 版權</h2>
+      <form method="dialog"><button class="dialog-close" autofocus>關閉</button></form>
+    </header>
+    <div class="preferences-dialog-body">
+      <section class="credit-section">
+        <details class="creator-note">
+          <summary><svg aria-hidden="true"><use href="#icon-envelope"/></svg>毛毛聊的話</summary>
+          <div>
+            <p>我相信，禱告沒有固定的形式。我們可以開口說，也可以在心裏默念。禱告也可以是一首詩歌、一封信，甚至是一則「短訊」！</p>
+            <p>在這個聊天室裏，短訊一發出去，就會出現兩個藍剔，好像總是「已讀不回」。有時候，我們禱告了很久，仍然聽不見回音，心裏也會有這種感覺吧？</p>
+            <p>然而，天父今天仍然用各種方式跟我們說話。最直接的，當然就是透過《聖經》了。</p>
+            <p>盼望這個小小的聊天室和信箱，能讓我們更常向天父傾心吐意，也更留心聆聽祂的話，與祂愈來愈親近～<br>祝福大家！共勉之！</p>
+            <footer class="creator-signature">構思及策劃｜<a href="https://www.instagram.com/cingaryee/" target="_blank" rel="noopener noreferrer">毛毛聊 CinGaryee</a></footer>
+          </div>
+        </details>
+      </section>
+      <section class="credit-section">
+        <p class="artist-thanks">衷心感謝各位畫師好友義務提供作品！</p>
+        <h3>插畫創作者</h3>
+        <ul class="creator-list">
+          <li><a href="https://www.instagram.com/cingaryee/" target="_blank" rel="noopener noreferrer" aria-label="毛毛聊 CinGaryee · Instagram @cingaryee（另開分頁）">
+            <img src="/assets/avatars/maomao.png" alt="" width="42" height="42" loading="lazy">
+            <span>毛毛聊 CinGaryee<small>@cingaryee</small></span><svg aria-hidden="true"><use href="#icon-instagram"/></svg>
+          </a></li>
+          <li><a href="https://www.instagram.com/religious_lifestyle/" target="_blank" rel="noopener noreferrer" aria-label="方舟樂園 · Instagram @religious_lifestyle（另開分頁）">
+            <img src="/assets/avatars/ark-paradise.jpeg" alt="" width="42" height="42" loading="lazy">
+            <span>方舟樂園<small>@religious_lifestyle</small></span><svg aria-hidden="true"><use href="#icon-instagram"/></svg>
+          </a></li>
+          <li><a href="https://www.instagram.com/god.walks.with.us/" target="_blank" rel="noopener noreferrer" aria-label="God walks with us · Instagram @god.walks.with.us（另開分頁）">
+            <img src="/assets/avatars/god-walks-with-us.jpeg" alt="" width="42" height="42" loading="lazy">
+            <span>God walks with us<small>@god.walks.with.us</small></span><svg aria-hidden="true"><use href="#icon-instagram"/></svg>
+          </a></li>
+          <li><a href="https://www.instagram.com/mithrilrabbit/" target="_blank" rel="noopener noreferrer" aria-label="Jack · Instagram @mithrilrabbit（另開分頁）">
+            <img src="/assets/avatars/jack-mithrilrabbit.webp" alt="" width="42" height="42" loading="lazy">
+            <span>Jack<small>@mithrilrabbit</small></span><svg aria-hidden="true"><use href="#icon-instagram"/></svg>
+          </a></li>
+          <li><a href="https://www.instagram.com/jlgloriatang/" target="_blank" rel="noopener noreferrer" aria-label="Gloria Tang · Instagram @jlgloriatang（另開分頁）">
+            <img src="/assets/avatars/jlgloriatang.webp" alt="" width="42" height="42" loading="lazy">
+            <span>Gloria Tang<small>@jlgloriatang</small></span><svg aria-hidden="true"><use href="#icon-instagram"/></svg>
+          </a></li>
+          <li><a href="https://www.instagram.com/boomjesus_7/" target="_blank" rel="noopener noreferrer" aria-label="元気爆穌 · Instagram @boomjesus_7（另開分頁）">
+            <img src="/assets/avatars/boomjesus.webp" alt="" width="42" height="42" loading="lazy">
+            <span>元気爆穌<small>@boomjesus_7</small></span><svg aria-hidden="true"><use href="#icon-instagram"/></svg>
+          </a></li>
+          <li><a href="https://www.instagram.com/stonecastleink/" target="_blank" rel="noopener noreferrer" aria-label="Collins · Instagram @stonecastleink（另開分頁）">
+            <img src="/assets/avatars/collins.webp" alt="" width="42" height="42" loading="lazy">
+            <span>Collins<small>@stonecastleink</small></span><svg aria-hidden="true"><use href="#icon-instagram"/></svg>
+          </a></li>
+          <li data-artist="simon-yip"><div class="creator-credit">
+            <img src="/assets/avatars/simon-yip.webp" alt="" width="42" height="42" loading="lazy">
+            <span>Simon Yip</span>
+          </div></li>
+        </ul>
+      </section>
+      <section class="credit-section">
+        <h3>經文版權</h3>
+        <p class="thai-credit" lang="th">พระคัมภีร์ภาษาไทยฉบับ KJV แปลจากภาษาอังกฤษฉบับ King James Version โดย Philip Pope © 2003 Philip Pope จาก <a href="https://ebible.org/thaKJV/copyright.htm" target="_blank" rel="noopener noreferrer">eBible.org</a> ใช้ตามสัญญาอนุญาต <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> คงถ้อยคำและเครื่องหมายวรรคตอนตามต้นฉบับ จดหมายเป็นข้อความที่เรียบเรียงแยกต่างหาก</p>
+        <p class="kougo-credit" lang="ja">日本語の聖書本文は、日本聖書協会『口語訳聖書』（新約1954年、旧新約1955年）から引用しています。電子テキストは<a href="https://www.crosswire.org/sword/modules/ModInfo.jsp?modName=JapKougo" target="_blank" rel="noopener noreferrer">CrossWire JapKougo</a>（GetBible経由）を使用しています。</p>
+        <p class="krv-credit" lang="ko">성경전서 개역한글판 © 대한성서공회 1961. <a href="https://www.bskorea.or.kr/bbs/board.php?bo_table=copyright_faq&amp;wr_id=5" target="_blank" rel="noopener noreferrer">본문 이용 안내</a></p>
+        <p class="net-credit">Scripture quoted by permission. Quotations designated (NET) are from the NET Bible® copyright ©1996, 2019 by Biblical Studies Press, L.L.C. <a href="https://netbible.com/" target="_blank" rel="noopener noreferrer">netbible.com</a>. All rights reserved.</p>
+        <p>「禱告信箱」所載經文引自《和合本2010（和合本修訂版）》，版權屬香港聖經公會所有，蒙允准使用。</p>
+        <a class="scripture-source-link" href="https://rcuv.hkbs.org.hk/" target="_blank" rel="noopener noreferrer">香港聖經公會網上聖經</a>
+        <details class="copyright-passage-list">
+          <summary>30 段經文出處</summary>
+          <ul id="copyright-passage-links"></ul>
+        </details>
+      </section>
+    </div>
+  </dialog>
+
+  <dialog class="action-dialog preferences-dialog" id="appearance-dialog" aria-labelledby="appearance-title">
+    <header class="preferences-dialog-header">
+      <h2 id="appearance-title">外觀</h2>
+      <form method="dialog"><button class="dialog-close">完成</button></form>
+    </header>
+    <div class="preferences-dialog-body">
+      <fieldset class="appearance-group">
+        <legend>對話背景</legend>
+        <div class="style-choices">
+          <label class="appearance-option"><input type="radio" name="style" value="glow"><span class="style-preview preview-glow" aria-hidden="true"></span><span>微光</span></label>
+          <label class="appearance-option"><input type="radio" name="style" value="paper"><span class="style-preview preview-paper" aria-hidden="true"></span><span>紙感</span></label>
+          <label class="appearance-option"><input type="radio" name="style" value="night"><span class="style-preview preview-night" aria-hidden="true"></span><span>夜色</span></label>
+          <label class="appearance-option"><input type="radio" name="style" value="sky" checked><span class="style-preview preview-sky" aria-hidden="true"></span><span>藍天白雲</span></label>
+          <label class="appearance-option"><input type="radio" name="style" value="maomao"><span class="style-preview preview-maomao" aria-hidden="true"></span><span>毛毛聊</span></label>
+          <label class="appearance-option"><input type="radio" name="style" value="misty-pasture"><span class="style-preview preview-photo preview-misty-pasture" aria-hidden="true"></span><span>薄霧草坡</span></label>
+          <label class="appearance-option"><input type="radio" name="style" value="moonlit-lake"><span class="style-preview preview-photo preview-moonlit-lake" aria-hidden="true"></span><span>月下湖畔</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="appearance-group" id="scene-mode" hidden>
+        <legend>介面模式</legend>
+        <div class="photo-mode-choices">
+          <label class="appearance-option"><input type="radio" name="sceneMode" value="light"><span>淺色</span></label>
+          <label class="appearance-option"><input type="radio" name="sceneMode" value="dark"><span>深色</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="appearance-group">
+        <legend>字體大小</legend>
+        <div class="photo-mode-choices font-options">
+          <label class="appearance-option"><input type="radio" name="fontSize" value="normal"><span>標準</span></label>
+          <label class="appearance-option"><input type="radio" name="fontSize" value="large"><span>大</span></label>
+          <label class="appearance-option"><input type="radio" name="fontSize" value="larger"><span>特大</span></label>
+        </div>
+        <p class="size-sample" data-i18n="sample">多謝祢今日陪住我。</p>
+      </fieldset>
+      <fieldset class="appearance-group">
+        <legend>自訂相片</legend>
+        <div class="wallpaper-controls">
+          <label class="appearance-option wallpaper-choice" id="wallpaper-choice" hidden>
+            <input type="radio" name="style" value="custom">
+            <span class="wallpaper-preview" aria-hidden="true"></span>
+            <span>我的相片</span>
+          </label>
+          <button type="button" class="dialog-secondary" id="wallpaper-select">選擇相片</button>
+          <button type="button" class="dialog-secondary" id="wallpaper-remove" hidden>移除</button>
+          <input type="file" id="wallpaper-file" accept="image/*" aria-label="選擇背景相片" hidden>
+        </div>
+        <div class="photo-adjustments" id="photo-adjustments" hidden>
+          <div class="wallpaper-editor">
+            <div>
+              <div class="wallpaper-scene" id="wallpaper-scene" role="img" aria-label="桌布預覽">
+                <div class="custom-wallpaper" aria-hidden="true"><div class="wallpaper-image"></div></div>
+                <div class="wallpaper-sample-chat" aria-hidden="true">
+                  <div class="bubble" data-i18n="sample">多謝祢今日陪住我。</div>
+                  <div class="composer-form"><span>寫下你的禱告⋯</span><span class="wallpaper-sample-send"><svg><use href="#icon-send"/></svg></span></div>
+                </div>
+              </div>
+            </div>
+            <div class="wallpaper-framing">
+              <div class="wallpaper-presets">
+                <button type="button" class="dialog-secondary" data-wallpaper-preset="fit">適合畫面</button>
+                <button type="button" class="dialog-secondary" data-wallpaper-preset="fill">填滿畫面</button>
+              </div>
+              <label class="range-heading" for="wallpaper-scale">縮放 <output id="wallpaper-scale-value" for="wallpaper-scale">100%</output></label>
+              <input type="range" id="wallpaper-scale" min="25" max="400" step="1" value="100">
+              <label class="range-heading" for="wallpaper-x">左右位置 <output id="wallpaper-x-value" for="wallpaper-x">0%</output></label>
+              <input type="range" id="wallpaper-x" min="-50" max="50" step="1" value="0">
+              <label class="range-heading" for="wallpaper-y">上下位置 <output id="wallpaper-y-value" for="wallpaper-y">0%</output></label>
+              <input type="range" id="wallpaper-y" min="-50" max="50" step="1" value="0">
+              <button type="button" class="dialog-secondary wallpaper-reset" data-wallpaper-preset="reset">重整位置大小</button>
+            </div>
+          </div>
+          <fieldset class="photo-mode-group">
+            <legend>介面模式</legend>
+            <div class="photo-mode-choices">
+              <label class="appearance-option"><input type="radio" name="photoMode" value="light" checked><span>淺色</span></label>
+              <label class="appearance-option"><input type="radio" name="photoMode" value="dark"><span>深色</span></label>
+            </div>
+          </fieldset>
+          <label class="range-heading" for="photo-tone">相片明暗 <output id="photo-tone-value" for="photo-tone">原色</output></label>
+          <input type="range" id="photo-tone" min="-80" max="80" step="1" value="0">
+          <div class="range-ends" aria-hidden="true"><span>黑色遮罩</span><span>原色</span><span>白色遮罩</span></div>
+          <label class="range-heading" for="photo-blur">主圖模糊程度 <output id="photo-blur-value" for="photo-blur">0</output></label>
+          <input type="range" id="photo-blur" min="0" max="24" step="1" value="0">
+          <div class="range-ends" aria-hidden="true"><span>清晰</span><span>模糊</span></div>
+        </div>
+      </fieldset>
+      <fieldset class="appearance-group">
+        <legend>主色</legend>
+        <div class="color-choices">
+          <label class="appearance-option"><input type="radio" name="color" value="iris" checked><span class="swatch swatch-iris" aria-hidden="true"></span><span>霧紫</span></label>
+          <label class="appearance-option"><input type="radio" name="color" value="peach"><span class="swatch swatch-peach" aria-hidden="true"></span><span>蜜桃</span></label>
+          <label class="appearance-option"><input type="radio" name="color" value="moss"><span class="swatch swatch-moss" aria-hidden="true"></span><span>苔綠</span></label>
+          <label class="appearance-option"><input type="radio" name="color" value="sea"><span class="swatch swatch-sea" aria-hidden="true"></span><span>海藍</span></label>
+          <label class="appearance-option"><input type="radio" name="color" value="rose"><span class="swatch swatch-rose" aria-hidden="true"></span><span>玫瑰</span></label>
+        </div>
+      </fieldset>
+      <p class="dialog-feedback" id="appearance-feedback" role="status"></p>
+    </div>
+  </dialog>
+
+  <dialog class="action-dialog" id="privacy-dialog" aria-labelledby="privacy-title">
+    <span class="avatar dialog-icon" aria-hidden="true"><svg><use href="#icon-lock"/></svg></span>
+    <h2 id="privacy-title">你的私人記事</h2>
+    <p>禱告只保存在此瀏覽器。換裝置或清除網站資料前，可先匯出備份，日後再匯入。</p>
+    <p>雙藍剔會在你成功記下禱告時顯示。這裡只有你寫下的訊息。</p>
+    <button type="button" class="dialog-secondary" data-security>私隱保護</button>
+    <form method="dialog"><button class="dialog-close" autofocus>明白</button></form>
+  </dialog>
+
+  <dialog class="action-dialog" id="backup-dialog" aria-labelledby="backup-title">
+    <span class="avatar dialog-icon" aria-hidden="true"><svg><use href="#icon-backup"/></svg></span>
+    <h2 id="backup-title">禱告備份</h2>
+    <p>備份包含禱告、收藏、頭像、稱呼、外觀及已儲存的背景相片。匯入會合併禱告，同一段以本機版本為準。外觀會按備份還原，備份內的相片會取代目前的自訂相片。</p>
+    <div class="dialog-options">
+      <button type="button" class="dialog-secondary" id="export-button">匯出備份</button>
+      <button type="button" class="dialog-secondary" id="import-button">匯入備份</button>
+    </div>
+    <p id="backup-protection"></p>
+    <input type="file" id="backup-file" accept=".json,application/json" aria-label="選擇禱告備份檔" hidden>
+    <button type="button" class="dialog-secondary danger-text" id="clear-prayers-button" aria-haspopup="dialog" aria-controls="clear-prayers-dialog">清除所有禱告記錄</button>
+    <p class="dialog-feedback" id="backup-feedback" role="status"></p>
+    <form method="dialog"><button class="dialog-close" autofocus>完成</button></form>
+  </dialog>
+
+  <dialog class="action-dialog" id="clear-prayers-dialog" aria-labelledby="clear-prayers-title" aria-describedby="clear-prayers-description">
+    <h2 id="clear-prayers-title">清除所有禱告記錄？</h2>
+    <p id="clear-prayers-description">這會永久刪除此瀏覽器內的所有禱告記錄。你可以先匯出備份。</p>
+    <form id="clear-prayers-form">
+      <div class="dialog-actions">
+        <button type="button" class="dialog-secondary" id="cancel-clear-prayers" autofocus>取消</button>
+        <button type="submit" class="dialog-close danger">確認清除</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="action-dialog" id="prayer-dialog" aria-labelledby="prayer-title">
+    <h2 id="prayer-title">禱告選項</h2>
+    <p class="prayer-preview" id="prayer-preview"></p>
+    <div id="prayer-options">
+      <button type="button" class="dialog-secondary" id="favorite-toggle">收藏禱告</button>
+      <div class="dialog-options">
+        <button type="button" class="dialog-secondary" id="edit-button">編輯</button>
+        <button type="button" class="dialog-secondary danger-text" id="delete-button">刪除</button>
+      </div>
+      <form method="dialog"><button class="dialog-close">關閉</button></form>
+    </div>
+    <form id="edit-form" hidden>
+      <label class="sr-only" for="edit-text">修改這段禱告</label>
+      <textarea id="edit-text" rows="5" required></textarea>
+      <div class="dialog-actions">
+        <button type="button" class="dialog-secondary" data-return-to-options>取消</button>
+        <button type="submit" class="dialog-close" id="save-edit">儲存修改</button>
+      </div>
+    </form>
+    <form id="delete-form" hidden>
+      <p>確定從這個瀏覽器刪除這段禱告？</p>
+      <div class="dialog-actions">
+        <button type="button" class="dialog-secondary" data-return-to-options>取消</button>
+        <button type="submit" class="dialog-close danger">確認刪除</button>
+      </div>
+    </form>
+    <p class="dialog-feedback" id="prayer-feedback" role="alert"></p>
+  </dialog>
+  <dialog class="action-dialog preferences-dialog" id="favorites" aria-labelledby="favorites-title">
+    <header class="preferences-dialog-header">
+      <h2 id="favorites-title">已收藏的禱告</h2>
+      <form method="dialog"><button class="dialog-close">完成</button></form>
+    </header>
+    <div class="preferences-dialog-body" id="favorite-list"></div>
+  </dialog>
+  <dialog class="action-dialog" id="guide" aria-labelledby="guide-title">
+    <h2 id="guide-title" data-i18n="guide">我唔知點祈禱</h2>
+    <p data-i18n="guideIntro">而家嘅你，心情點呀？揀一句做開頭，慢慢講就得。</p>
+    <div id="moods"></div>
+    <p id="suggestion" aria-live="polite"></p>
+    <div class="dialog-actions">
+      <button class="dialog-secondary" data-dismiss>取消</button>
+      <button class="dialog-close" id="use-suggestion" disabled data-i18n="useSuggestion">用呢句開頭</button>
+    </div>
+  </dialog>
+  <dialog class="action-dialog preferences-dialog" id="security" aria-labelledby="security-title">
+    <header class="preferences-dialog-header">
+      <h2 id="security-title">私隱保護</h2>
+      <form method="dialog"><button class="dialog-close">完成</button></form>
+    </header>
+    <div class="preferences-dialog-body">
+      <section class="privacy-statement" aria-label="私隱聲明">
+        <h3 data-i18n="private">你同神之間嘅說話，屬於你哋。</h3>
+        <p>「禱告信箱」不會收集、上傳或分析你的禱告內容、密碼及個人相片。網站管理員亦無法透過後台查閱。</p>
+        <p>禱告、收藏及自訂背景相片只儲存在你使用的瀏覽器內。本網站不會儲存你的密碼。</p>
+        <p>每日提醒由你選擇開啟。網站會儲存裝置的推送訂閱網址、驗證碼摘要、時間、時區及發送狀態，停用後會刪除這項訂閱。自訂提醒文字只保存在本機，並不受禱告密碼保護，也可能顯示在鎖定畫面。</p>
+        <p>請妥善保存密碼並定期備份。忘記密碼後，我們無法代你解密。更換裝置或清除瀏覽器資料前，請先匯出備份，否則我們無法代你復原記錄。</p>
+      </section>
+      <p id="protection-status"></p>
+      <p data-i18n="protection">開啟後，離開分頁會自動上鎖。禱告、收藏同新匯出嘅備份會用密碼加密。本機外觀、頭像、背景相片同之前匯出嘅檔案維持原狀。</p>
+      <label class="reminder"><input id="reminder" type="checkbox">每 30 日開啟時提醒我備份</label>
+      <div class="settings-options">
+        <button type="button" class="dialog-secondary" id="enable-lock">設定密碼</button>
+        <button type="button" class="dialog-secondary" id="change-lock" hidden>更改密碼</button>
+        <button type="button" class="dialog-secondary" id="disable-lock" hidden>關閉密碼保護</button>
+        <button type="button" class="dialog-close" data-lock hidden>立即上鎖</button>
+      </div>
+      <p class="dialog-feedback" id="security-message" role="status"></p>
+    </div>
+  </dialog>
+  <dialog class="action-dialog" id="password-panel" aria-labelledby="password-title">
+    <span class="avatar dialog-icon" aria-hidden="true"><svg><use href="#icon-lock"/></svg></span>
+    <h2 id="password-title"></h2>
+    <p id="password-description"></p>
+    <form id="password-form">
+      <label>密碼<input type="password" id="password" autocomplete="current-password" required></label>
+      <label>新密碼<input type="password" id="new-password" autocomplete="new-password" minlength="8" required></label>
+      <label>確認新密碼<input type="password" id="confirm-password" autocomplete="new-password" required></label>
+      <p class="dialog-feedback" id="password-error" role="alert"></p>
+      <div class="dialog-actions">
+        <button type="button" class="dialog-secondary" data-dismiss>取消</button>
+        <button type="submit" class="dialog-close" id="password-submit"></button>
+      </div>
+    </form>
+  </dialog>
+  <dialog class="action-dialog" id="backup-reminder" aria-labelledby="reminder-title">
+    <h2 id="reminder-title">記得備份禱告</h2>
+    <p data-i18n="reminder">禱告只保存在呢個瀏覽器。可以匯出一份備份，留低珍貴嘅記錄。</p>
+    <div class="dialog-actions"><button class="dialog-secondary" data-dismiss data-i18n="later">遲啲先</button><button class="dialog-close" id="go-backup" data-i18n="backup">去備份</button></div>
+  </dialog>
+</body>
+</html>
