@@ -908,6 +908,45 @@ dialog form[method="dialog"], .dialog-actions { display: flex; justify-content: 
 }
 
 #settings-dialog { padding: 0; overflow: hidden; }
+.menu-footer { align-items: center; }
+.menu-footer .instagram-link, .menu-footer .dialog-close { flex: none; }
+#share-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  padding-inline: 10px;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+#share-button svg { width: 20px; height: 20px; flex: none; }
+#share-title { margin-top: 0; }
+#share-language { font-size: 1rem; }
+#share-url {
+  margin-top: 12px;
+  padding: 12px 10px;
+  font-size: .9375rem;
+  border-radius: min(var(--radius), 14px);
+  background: var(--canvas);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  -webkit-user-select: all;
+  user-select: all;
+}
+#share-dialog form { flex-wrap: wrap; }
+#share-feedback { color: var(--accent-ink); text-align: right; }
+@media (max-height: 380px) {
+  #share-dialog { padding-block: 12px; }
+  #share-title, #share-title + p { margin-bottom: 6px; }
+  #share-dialog form, #share-url, #share-feedback:not(:empty) { margin-top: 8px; }
+  #share-url { padding-block: 8px; }
+}
+@media (max-width: 359px) {
+  #share-button svg { display: none; }
+  #share-url { font-size: .875rem; padding-inline: 6px; }
+  #share-dialog, #settings-dialog .menu-scroll { padding-inline: 16px; }
+}
 .menu-scroll { padding: 24px; max-height: calc(var(--app-height, 100dvh) - 26px); overflow: auto; overscroll-behavior: contain; }
 
 /* Keep the hint outside the scrollable content so it never changes its height. */

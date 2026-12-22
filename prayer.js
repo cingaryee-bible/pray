@@ -434,6 +434,42 @@ menuButton.addEventListener("click", () => {
   settingsDialog.showModal();
 });
 
+const shareDialog = document.querySelector("#share-dialog");
+const shareLanguage = document.querySelector("#share-language");
+const shareUrl = document.querySelector("#share-url");
+const shareFeedback = document.querySelector("#share-feedback");
+const copyLink = document.querySelector("#copy-link");
+for (const option of document.querySelector("#language").options) {
+  shareLanguage.append(option.cloneNode(true));
+}
+
+function updateShareLink() {
+  shareUrl.textContent = window.amenLanguage.shareUrl(shareLanguage.value);
+  shareFeedback.textContent = "";
+  copyLink.disabled = !shareUrl.textContent;
+}
+
+document.querySelector("#share-button").addEventListener("click", () => {
+  shareLanguage.value = document.documentElement.lang;
+  updateShareLink();
+  shareDialog.showModal();
+});
+shareLanguage.addEventListener("change", updateShareLink);
+
+copyLink.addEventListener("click", async () => {
+  const url = shareUrl.textContent;
+  try {
+    await navigator.clipboard.writeText(url);
+    if (shareDialog.open && url === shareUrl.textContent) {
+      shareFeedback.textContent = prayerUI("已複製連結");
+    }
+  } catch {
+    if (!shareDialog.open || url !== shareUrl.textContent) return;
+    window.getSelection()?.selectAllChildren(shareUrl);
+    shareFeedback.textContent = prayerUI("請手動複製上方的連結。");
+  }
+});
+
 document.querySelector("#home-screen-button").addEventListener("click", () => {
   settingsDialog.close();
   homeScreenDialog.showModal();

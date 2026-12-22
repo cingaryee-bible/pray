@@ -234,7 +234,17 @@ for (const [slug,language] of Object.entries({hk:'yue-Hant-HK','zh-hant':'zh-Han
     assert.equal(selected.document.documentElement.lang,language);
     assert.equal(selected.location.pathname,'/'+slug);
   }
+  const source = open('/hk/?from=private#draft');
+  const before = source.location.href;
+  const link = source.shareUrl(language);
+  assert.equal(link, 'https://pray.cingaryee.com/'+slug+'/');
+  assert.equal(open(link).selector.value, language);
+  assert.equal(source.location.href, before);
+  assert.equal(source.selector.value, 'yue-Hant-HK');
   prefs.clear();
   assert.equal(open('/?lang='+language).selector.value,language);
 }
 console.log('Seven direct routes, directory indexes and app launch variants passed.');
+assert.equal(simpleUI.ui("已複製連結"), "已复制链接");
+assert.equal(simpleUI.ui("請手動複製上方的連結。"), "请手动复制上方的链接。");
+assert.equal(spokenUI.shareUrl("unknown"), "");

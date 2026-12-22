@@ -50,6 +50,7 @@ window.amenLanguage = (() => {
 
   // UI vocabulary is separate so that it can never rewrite a Bible verse.
   const terms = new Map([
+    ["複製", "复制"], ["連結", "链接"],
     ["「加至主畫面」（或「加入主畫面」）", "「添加到主屏幕」"],
     ["如何加入主畫面", "如何添加到主屏幕"], ["加到手機主頁", "添加到主屏幕"], ["主畫面", "主屏幕"], ["畫面", "屏幕"],
     ["加入主畫面", "添加到主屏幕"], ["加至主畫面", "添加到主屏幕"], ["加到主畫面", "添加到主屏幕"],
@@ -197,5 +198,9 @@ window.amenLanguage = (() => {
   });
   render();
   if (linkedLanguage || !path) updatePath();
-  return { t, choose, ui, scripture, isEnglish, isKorean, isJapanese, isThai };
+  // Share only public language routes, without the current query or fragment.
+  function shareUrl(id) {
+    return Object.hasOwn(paths, id) ? "https://pray.cingaryee.com" + paths[id] + "/" : "";
+  }
+  return { t, choose, ui, scripture, shareUrl, isEnglish, isKorean, isJapanese, isThai };
 })();
