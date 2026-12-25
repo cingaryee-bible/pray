@@ -733,24 +733,44 @@ function trackChatViewport() {
   let settleTimers = [];
   let lastHeight = 0;
   let lastTop = 0;
-  let restingHeight = window.innerHeight;
-  let lastWidth = window.innerWidth;
+  let restingHeight = 0;
+  let lastWidth = 0;
   let pendingJump = false;
   let fullHeightSince = 0;
   let focusWatch;
 
   function measure() {
     frame = 0;
-    // Leave native pinch zoom and panning alone.
-    if (Math.abs(viewport.scale - 1) > 0.02) return;
-    const height = Math.round(viewport.height);
-    const layoutHeight = Math.max(window.innerHeight, root.clientHeight);
+    // Some touch browsers ignore the viewport tag and fit a desktop canvas
+    // (usually 980px) onto a phone. Only compensate at full-page fit.
+    // A narrower visual viewport means the user is zooming in or panning.
+    const scale = viewport.scale;
+    const fullWidth = Math.abs(viewport.width - window.innerWidth) < 2;
+    const shortSide = Math.min(viewport.width, viewport.height) * scale;
+    const fitPhone = fullWidth && navigator.maxTouchPoints > 0 &&
+      window.innerWidth >= 960 && window.innerWidth <= 1024 &&
+      scale > 0 && scale < 1 && shortSide <= 600 && CSS.supports("zoom", "2");
+    if (!fullWidth && root.hasAttribute("data-fit-phone")) return;
+    if (!fitPhone && Math.abs(scale - 1) > 0.02) return;
+
+    // CSS zoom also scales px heights. Keep all keyboard measurements in
+    // the same units as the fitted controls, including after rotation.
+    const ratio = fitPhone ? scale : 1;
+    const width = Math.round(window.innerWidth * ratio);
+    const height = Math.round(viewport.height * ratio);
+    const layoutHeight = Math.round(Math.max(window.innerHeight, root.clientHeight) * ratio);
     if (!Number.isFinite(height) || height < 80) return;
+    if (fitPhone) {
+      root.style.setProperty("--phone-scale", scale);
+    } else if (root.hasAttribute("data-fit-phone")) {
+      root.style.removeProperty("--phone-scale");
+    }
+    root.toggleAttribute("data-fit-phone", fitPhone);
     const editing = document.activeElement === input;
     // Keyboard replacement can report the full screen for several frames.
     // Keep the last usable bounds until that reading persists or focus leaves.
     const closing = editing && root.hasAttribute("data-chat-keyboard") &&
-      lastWidth === window.innerWidth && height >= restingHeight - 75;
+      lastWidth === width && height >= restingHeight - 75;
     if (closing) {
       if (!fullHeightSince) fullHeightSince = performance.now();
       if (performance.now() - fullHeightSince < 140) {
@@ -769,9 +789,9 @@ function trackChatViewport() {
       return;
     }
     pendingJump = false;
-    if (lastWidth !== window.innerWidth) {
+    if (lastWidth !== width) {
       restingHeight = layoutHeight;
-      lastWidth = window.innerWidth;
+      lastWidth = width;
     } else if (!editing) {
       restingHeight = Math.max(restingHeight, layoutHeight);
     }
@@ -780,7 +800,7 @@ function trackChatViewport() {
     // when the fixed body is still at the screen origin. Measure the parent,
     // independent of the chat offset, so applying it cannot feed back.
     const panRoom = Math.max(0, layoutHeight - height);
-    const top = Math.round(Math.min(panRoom, Math.max(0, -document.body.getBoundingClientRect().top)));
+    const top = Math.round(Math.min(panRoom, Math.max(0, -document.body.getBoundingClientRect().top * ratio)));
     if (height === lastHeight && top === lastTop && root.hasAttribute("data-chat-keyboard") === keyboard) return;
     const followLatest = isNearLatest();
     root.style.setProperty("--app-height", height + "px");

@@ -306,7 +306,7 @@ button:disabled { cursor: default; }
   content: "";
   position: absolute;
   inset: 0 auto 0 clamp(0px, (100vw - 1000px) * .38, 220px);
-  width: 50.4lvh;
+  width: calc(50.4lvh * var(--phone-scale, 1));
   min-height: 100lvh;
   z-index: -1;
   pointer-events: none;
@@ -338,8 +338,9 @@ button:disabled { cursor: default; }
 .wallpaper-image {
   left: var(--wallpaper-x, 50%);
   top: var(--wallpaper-y, 50%);
-  width: var(--wallpaper-width, 0px);
-  height: var(--wallpaper-height, 0px);
+  /* Custom wallpaper bounds come from getBoundingClientRect, after zoom. */
+  width: calc(var(--wallpaper-width, 0px) * var(--phone-scale, 1));
+  height: calc(var(--wallpaper-height, 0px) * var(--phone-scale, 1));
   transform: translate(-50%, -50%);
   overflow: hidden;
 }
@@ -1012,4 +1013,31 @@ dialog.has-more-below::before {
 :root:lang(th) .name-choices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 365px) {
   :root:lang(th) .name-choices { grid-template-columns: 1fr; }
+}
+
+/* A browser using a desktop layout on a phone still evaluates media
+   queries and viewport units against the unscaled desktop canvas. */
+:root[data-fit-phone] { zoom: calc(1 / var(--phone-scale)); }
+[data-fit-phone] .page::before,
+[data-fit-phone] .page::after { min-height: calc(100lvh * var(--phone-scale)); }
+[data-fit-phone][data-photo-theme] .page::after { width: calc(var(--theme-photo-width, 32lvh) * var(--phone-scale)); }
+[data-fit-phone] .masthead { padding-inline: 18px; }
+[data-fit-phone] .journal { padding-inline: 16px; }
+[data-fit-phone] .timeline { padding-inline: 0; }
+[data-fit-phone] .composer { padding-inline: 0; }
+[data-fit-phone] .welcome-art { width: min(49vw * var(--phone-scale), 27dvh * var(--phone-scale)); }
+[data-fit-phone] .welcome h2 { font-size: clamp(1.45rem, 6.9vw * var(--phone-scale), 2.1rem); }
+[data-fit-phone] .preferences-dialog,
+[data-fit-phone] .mailbox-dialog { width: min(100%, 520px); max-width: none; }
+[data-fit-phone] #settings-dialog .menu-scroll { padding-inline: 16px; }
+@media (max-aspect-ratio: 3/4) {
+  [data-fit-phone][data-style="maomao"] .page::after {
+    inset: 0;
+    width: auto;
+    background-position: left 64%;
+    background-size: cover;
+    mask-image: none;
+  }
+  [data-fit-phone][data-style="maomao"] .welcome-art { display: none; }
+  [data-fit-phone][data-style="maomao"] .welcome { margin: clamp(12px, 9dvh * var(--phone-scale), 100px) auto auto; }
 }
