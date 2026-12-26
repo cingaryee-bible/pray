@@ -23,6 +23,7 @@
     { id: "jack-mithrilrabbit", label: "Jack @mithrilrabbit", image: "jack-mithrilrabbit.webp", artist: true },
     { id: "jlgloriatang", label: "Gloria Tang @jlgloriatang", image: "jlgloriatang.webp", artist: true },
     { id: "boomjesus", label: "元気爆穌", image: "boomjesus.webp", artist: true },
+    { id: "jesus-and-me", label: "主與咩", image: "jesus-and-me.webp", artist: true },
     { id: "collins", label: "Collins", image: "collins.webp", artist: true },
     { id: "simon-yip", label: "Simon Yip", image: "simon-yip.webp", artist: true },
   ];
