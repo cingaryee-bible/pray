@@ -2,6 +2,7 @@
 <html lang="zh-Hans" data-style="sky">
 <head>
   <meta charset="utf-8">
+  <meta name="app-version" content="d13da823e261d247">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-visual">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -15,7 +16,7 @@
   <script src="/recipient.js?v=review-1"></script>
   <script src="/wallpaper.js?v=bubbles-1"></script>
   <script src="/appearance.js?v=bubbles-1"></script>
-  <link rel="stylesheet" href="/styles.css?v=bubbles-1">
+  <link rel="stylesheet" href="/styles.css?v=updates-1">
   <link rel="stylesheet" href="/mailbox.css?v=th-1">
   <script src="/english.js?v=bubbles-1" defer></script>
   <script src="/korean.js?v=bubbles-1" defer></script>
@@ -29,6 +30,7 @@
   <script src="/daily.js?v=pray-1" defer></script>
   <script src="/scroll-hint.js" defer></script>
   <script src="/journal.js?v=th-1" defer></script>
+  <script src="/updates.js?v=updates-1" defer></script>
   <script src="/mailbox.js?v=personal-2" type="module"></script>
 </head>
 <body>
@@ -122,6 +124,13 @@
       <button type="button" class="mailbox-trigger" id="mailbox-button" aria-label="祂曾說信箱" aria-haspopup="dialog" aria-controls="mailbox-dialog">
         <svg aria-hidden="true"><use href="#icon-envelope"/></svg>
       </button>
+      <div id="update-banner" hidden>
+        <strong role="status"><span aria-hidden="true">✨ </span><span id="update-title"></span></strong>
+        <div>
+          <button type="button" id="update-later"></button>
+          <button type="button" class="dialog-close" id="update-now"></button>
+        </div>
+      </div>
     </header>
 
     <main class="journal">
@@ -295,6 +304,7 @@
           每日經課<span class="sr-only">（另開分頁）</span>
         </a>
       </div>
+      <button type="button" id="update-status" aria-live="polite"></button>
       <form method="dialog" class="menu-footer">
         <a class="instagram-link" href="https://www.instagram.com/cingaryee/" target="_blank" rel="noopener noreferrer" aria-label="毛毛聊 CinGaryee · Instagram @cingaryee（另開分頁）" title="毛毛聊 CinGaryee · Instagram @cingaryee"><svg aria-hidden="true"><use href="#icon-instagram"/></svg></a>
         <button type="button" class="dialog-secondary" id="share-button" aria-haspopup="dialog" aria-controls="share-dialog">
