@@ -99,6 +99,8 @@ window.amenEnglish = Object.freeze({
   "淺色": "Light",
   "深色": "Dark",
   "字體大小": "Text size",
+  "訊息氣泡透明度": "Bubble transparency",
+  "還原預設": "Reset to default",
   "標準": "Standard",
   "大": "Large",
   "特大": "Extra large",

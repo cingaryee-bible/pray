@@ -110,7 +110,6 @@
   --line: #945b5642;
   --wash: color-mix(in srgb, #fff4e9 93%, var(--palette));
   --bubble: color-mix(in srgb, #fff0e5 83%, var(--palette));
-  --bubble-opacity: 95%;
   --warm-glow: #ffd5b880;
   --shadow: 0 9px 30px #79465724, 0 2px 5px #79465712;
   --radius: 24px;
@@ -238,11 +237,11 @@ button:disabled { cursor: default; }
   scrollbar-color: var(--line) transparent;
   border: 0;
 }
-.page::before {
+.page::before { min-height: 100lvh; }
+:is(.page, .bubble-preview)::before {
   content: "";
   position: absolute;
   inset: 0;
-  min-height: 100lvh;
   z-index: -1;
   pointer-events: none;
   background:
@@ -251,17 +250,17 @@ button:disabled { cursor: default; }
     radial-gradient(ellipse 55% 42% at 62% 100%, var(--glow), transparent 73%),
     var(--canvas);
 }
-[data-style="paper"] .page::before {
+[data-style="paper"] :is(.page, .bubble-preview)::before {
   background: repeating-linear-gradient(transparent 0 27px, #795c3d20 27px 28px), #fffaf0;
 }
-[data-style="night"] .page::before {
+[data-style="night"] :is(.page, .bubble-preview)::before {
   background:
     radial-gradient(circle, #e8d3ff37 .75px, transparent 1.1px) 7px 8px / 39px 39px,
     radial-gradient(ellipse at 82% 18%, var(--glow), transparent 66%),
     radial-gradient(ellipse at 0 88%, var(--warm-glow), transparent 62%),
     #19172a;
 }
-[data-photo-theme] .page::before {
+[data-photo-theme] :is(.page, .bubble-preview)::before {
   background:
     var(--theme-photo-overlay, none),
     var(--theme-photo) center var(--theme-photo-crop) / cover no-repeat,
@@ -290,13 +289,13 @@ button:disabled { cursor: default; }
     background-position: center var(--theme-photo-landscape-crop);
   }
 }
-[data-style="sky"] .page::before {
+[data-style="sky"] :is(.page, .bubble-preview)::before {
   background:
     linear-gradient(180deg, #f1f9ff79, #e6f4ff24 42%, #f4faff6b),
     url("./assets/amen-sky.webp") center / cover no-repeat,
     var(--canvas);
 }
-[data-style="maomao"] .page::before {
+[data-style="maomao"] :is(.page, .bubble-preview)::before {
   background:
     radial-gradient(ellipse at 90% 54%, #eadcf7b3, transparent 58%),
     radial-gradient(ellipse at 26% 101%, #cce5fd, transparent 67%),
@@ -313,7 +312,7 @@ button:disabled { cursor: default; }
   background: url("./assets/maomao-wallpaper.webp") left 62% / 100% auto no-repeat;
   mask-image: linear-gradient(90deg, transparent, #000 8% 51%, transparent 99%);
 }
-[data-style="custom"] .page::before { content: none; }
+[data-style="custom"] :is(.page, .bubble-preview)::before { content: none; }
 .custom-wallpaper {
   position: absolute;
   inset: 0;
@@ -324,8 +323,8 @@ button:disabled { cursor: default; }
   --wallpaper-fill-blur: calc(24px * var(--wallpaper-preview-scale, 1));
   --wallpaper-main-blur: calc(var(--photo-blur, 0px) * var(--wallpaper-preview-scale, 1));
 }
-.page > .custom-wallpaper { display: none; }
-[data-style="custom"] .page > .custom-wallpaper { display: block; }
+:is(.page, .bubble-preview) > .custom-wallpaper { display: none; }
+[data-style="custom"] :is(.page, .bubble-preview) > .custom-wallpaper { display: block; }
 .custom-wallpaper::before, .custom-wallpaper::after, .wallpaper-image {
   position: absolute;
 }
@@ -438,13 +437,25 @@ button:disabled { cursor: default; }
 .message-action svg { width: 22px; height: 22px; }
 :is([data-style="custom"], [data-photo-theme]) .message-action svg { width: 30px; height: 26px; padding: 3px; border-radius: 9px; background: var(--surface); }
 .bubble {
+  position: relative;
+  isolation: isolate;
   min-width: min(90px, 68%);
   padding: 12px 14px 8px;
-  border: 1px solid var(--line);
+  border: 1px solid transparent;
   border-radius: var(--radius) var(--radius) 6px var(--radius);
+}
+/* Fade only the bubble surface, including its edge. */
+.bubble::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  border: 1px solid var(--line);
   background: var(--bubble);
-  background: color-mix(in srgb, var(--bubble) var(--bubble-opacity), transparent);
+  opacity: var(--bubble-opacity);
   box-shadow: 0 3px 10px #2419420c;
+  pointer-events: none;
 }
 .bubble-text { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.6; }
 .bubble-meta { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 6px; font-size: .75rem; color: var(--muted); margin-top: 3px; }
@@ -739,7 +750,7 @@ dialog form[method="dialog"], .dialog-actions { display: flex; justify-content: 
 .photo-mode-choices .appearance-option { min-height: 44px; }
 .range-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: .875rem; }
 .range-heading output { color: var(--muted); }
-.photo-adjustments input[type="range"] { display: block; width: 100%; height: 44px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.appearance-group input[type="range"] { display: block; width: 100%; height: 44px; margin: 0; accent-color: var(--accent); cursor: pointer; }
 .range-ends { display: flex; justify-content: space-between; color: var(--muted); font-size: .75rem; margin: -3px 0 14px; }
 .range-ends:last-child { margin-bottom: 0; }
 .wallpaper-choice { display: flex; min-height: 44px; padding: 4px 8px; }
@@ -844,20 +855,62 @@ dialog form[method="dialog"], .dialog-actions { display: flex; justify-content: 
 :root[data-scene-mode="light"][data-photo-theme] {
   --theme-photo-overlay: linear-gradient(#fff6ea26, #fff6ea30);
   --surface: #fffefaf2;
-  --bubble-opacity: 94%;
 }
 :root[data-font-size="large"] { font-size: 115%; }
 :root[data-font-size="larger"] { font-size: 130%; }
 .composer textarea { line-height: 1.5; }
 .font-options { grid-template-columns: repeat(3, minmax(0,1fr)); }
-.size-sample, #suggestion {
+#suggestion {
   margin: 14px 0 0;
   padding: 12px 16px;
   border-radius: var(--radius) var(--radius) 5px var(--radius);
   color: var(--ink);
   background: var(--bubble);
 }
-.size-sample { width: fit-content; margin-left: auto; }
+.bubble-preview {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  justify-content: flex-end;
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--canvas);
+}
+.bubble-preview .bubble { max-width: 90%; }
+.bubble-preview > .custom-wallpaper {
+  inset: 50% 0 auto;
+  width: 100%;
+  min-height: 100%;
+  aspect-ratio: var(--wallpaper-viewport-ratio);
+  transform: translateY(-50%);
+}
+[data-style="maomao"] .bubble-preview::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("./assets/maomao-wallpaper.webp") left 64% / cover no-repeat;
+}
+.transparency-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 8px;
+  padding-top: 4px;
+  font-size: .875rem;
+  color: var(--muted);
+}
+.transparency-heading output { min-width: 5ch; font-variant-numeric: tabular-nums; color: var(--ink); }
+#bubble-transparency-reset {
+  margin-left: auto;
+  padding: 0 2px;
+  min-height: 44px;
+  border: 0;
+  background: none;
+  color: var(--accent-ink);
+}
+#bubble-transparency-reset:disabled { color: var(--muted); opacity: .65; }
 .gentle-link {
   display: block;
   margin: 5px auto 0;

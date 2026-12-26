@@ -13,15 +13,15 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" sizes="180x180">
   <link rel="manifest" href="/manifest.webmanifest?v=mailbox-1">
   <script src="/recipient.js?v=review-1"></script>
-  <script src="/wallpaper.js?v=framing-sliders"></script>
-  <script src="/appearance.js?v=en-1"></script>
-  <link rel="stylesheet" href="/styles.css?v=phone-fit-1">
+  <script src="/wallpaper.js?v=bubbles-1"></script>
+  <script src="/appearance.js?v=bubbles-1"></script>
+  <link rel="stylesheet" href="/styles.css?v=bubbles-1">
   <link rel="stylesheet" href="/mailbox.css?v=th-1">
-  <script src="/english.js?v=share-1" defer></script>
-  <script src="/korean.js?v=share-1" defer></script>
-  <script src="/japanese.js?v=share-1" defer></script>
-  <script src="/thai.js?v=share-1" defer></script>
-  <script src="/language.js?v=share-1" defer></script>
+  <script src="/english.js?v=bubbles-1" defer></script>
+  <script src="/korean.js?v=bubbles-1" defer></script>
+  <script src="/japanese.js?v=bubbles-1" defer></script>
+  <script src="/thai.js?v=bubbles-1" defer></script>
+  <script src="/language.js?v=bubbles-1" defer></script>
   <script src="/vault.js?v=1" defer></script>
   <script src="/prayer.js?v=phone-fit-1" defer></script>
   <link rel="stylesheet" href="/daily.css?v=2">
@@ -498,8 +498,23 @@
           <label class="appearance-option"><input type="radio" name="fontSize" value="large"><span>大</span></label>
           <label class="appearance-option"><input type="radio" name="fontSize" value="larger"><span>特大</span></label>
         </div>
-        <p class="size-sample" data-i18n="sample">多謝祢今日陪住我。</p>
       </fieldset>
+      <div class="appearance-group bubble-settings">
+        <div class="bubble-preview">
+          <div class="custom-wallpaper" aria-hidden="true"><div class="wallpaper-image"></div></div>
+          <div class="bubble">
+            <div class="bubble-text" data-i18n="sample">多謝祢今日陪住我。</div>
+            <div class="bubble-meta" aria-hidden="true">10:24 <span class="read"><svg><use href="#icon-read"/></svg></span></div>
+          </div>
+        </div>
+        <div class="transparency-heading">
+          <label for="bubble-transparency">訊息氣泡透明度</label>
+          <output id="bubble-transparency-value" for="bubble-transparency"></output>
+          <button type="button" id="bubble-transparency-reset">還原預設</button>
+        </div>
+        <input type="range" id="bubble-transparency" min="0" max="40" step="1">
+        <div class="range-ends" aria-hidden="true"><span>0%</span><span>40%</span></div>
+      </div>
       <fieldset class="appearance-group">
         <legend>自訂相片</legend>
         <div class="wallpaper-controls">

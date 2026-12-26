@@ -50,6 +50,7 @@ window.amenLanguage = (() => {
 
   // UI vocabulary is separate so that it can never rewrite a Bible verse.
   const terms = new Map([
+    ["還原預設", "恢复默认"], ["訊息氣泡透明度", "消息气泡透明度"],
     ["複製", "复制"], ["連結", "链接"],
     ["「加至主畫面」（或「加入主畫面」）", "「添加到主屏幕」"],
     ["如何加入主畫面", "如何添加到主屏幕"], ["加到手機主頁", "添加到主屏幕"], ["主畫面", "主屏幕"], ["畫面", "屏幕"],

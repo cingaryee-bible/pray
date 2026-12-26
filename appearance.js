@@ -25,8 +25,26 @@
     return style === "blocks" ? "maomao" : style;
   }
 
-  function photoSettings(next) {
+  function validTransparency(value) {
+    return Number.isInteger(value) && value >= 0 && value <= 40;
+  }
+
+  function bubbleTransparency() {
+    const { style, sceneModes, bubbleTransparency } = preferences;
+    if (bubbleTransparency[style] !== undefined) return bubbleTransparency[style];
+    if (style === "maomao") return 5;
+    return sceneModes[style] === "light" ? 6 : 16;
+  }
+
+  function applyTransparency(value) {
+    root.style.setProperty("--bubble-opacity", `${100 - value}%`);
+  }
+
+  function displaySettings(next) {
     return {
+      bubbleTransparency: Object.fromEntries([...browserColors.keys(), "custom"]
+        .filter(style => validTransparency(next?.bubbleTransparency?.[style]))
+        .map(style => [style, next.bubbleTransparency[style]])),
       fontSize: ["large", "larger"].includes(next?.fontSize) ? next.fontSize : "normal",
       sceneModes: Object.fromEntries(Array.from(photoThemes.keys(), style =>
         [style, next?.sceneModes?.[style] === "light" ? "light" : "dark"])),
@@ -54,7 +72,7 @@
       color: colors.has(next?.color) ? next.color : "iris",
       builtInStyle,
       photoChangedAt: next?.photoChangedAt,
-      ...photoSettings(next),
+      ...displaySettings(next),
       recipient: window.amenRecipient.normalize(next?.recipient),
     };
     window.amenRecipient.apply(preferences.recipient);
@@ -64,6 +82,7 @@
     root.dataset.color = preferences.color;
     root.dataset.photoMode = preferences.photoMode;
     root.toggleAttribute("data-photo-theme", photoThemes.has(preferences.style));
+    applyTransparency(bubbleTransparency());
     const darkPhoto = isCustom && preferences.photoMode === "dark";
     themeColor.content = root.dataset.sceneMode === "light" ? "#fffefa" : browserColors.get(darkPhoto ? "night" : preferences.style) ?? browserColors.get("glow");
     root.style.setProperty("--photo-blur", `${preferences.photoBlur}px`);
@@ -164,7 +183,12 @@
         throw new Error("Invalid photo adjustments");
       }
     }
-    const adjustments = photoSettings(appearance);
+    const overrides = appearance.bubbleTransparency;
+    if (overrides !== undefined && (!overrides || typeof overrides !== "object" || Array.isArray(overrides)
+      || !Object.values(overrides).every(validTransparency))) {
+      throw new Error("Invalid bubble transparency");
+    }
+    const adjustments = displaySettings(appearance);
     const recipient = window.amenRecipient.decode(appearance.recipient);
     if (photo === null && style !== "custom") return { style, color, builtInStyle, photo: null, recipient, ...adjustments };
     if (typeof photo !== "string" || photo.length > 16 * 1024 * 1024) {
@@ -197,15 +221,26 @@
     const blurInput = document.querySelector("#photo-blur");
     const toneValue = document.querySelector("#photo-tone-value");
     const blurValue = document.querySelector("#photo-blur-value");
+    const transparency = document.querySelector("#bubble-transparency");
+    const transparencyValue = document.querySelector("#bubble-transparency-value");
+    const resetTransparency = document.querySelector("#bubble-transparency-reset");
     let photoUrl;
     let photoReadVersion = 0;
     const wallpaper = window.amenWallpaper.mount((photoFrame) => saveAppearance({ photoFrame }));
+
+    function showTransparency(value) {
+      transparency.value = value;
+      transparencyValue.value = `${value}%`;
+      transparency.setAttribute("aria-valuetext", transparencyValue.value);
+    }
 
     function selectCurrentOptions() {
       for (const input of dialog.querySelectorAll('input[type="radio"]')) {
         input.checked = input.value === root.dataset[input.name];
       }
       document.querySelector("#scene-mode").hidden = !photoThemes.has(preferences.style);
+      showTransparency(bubbleTransparency());
+      resetTransparency.disabled = preferences.bubbleTransparency[preferences.style] === undefined;
       photoAdjustments.hidden = !photoUrl || preferences.style !== "custom";
       toneInput.value = preferences.photoTone;
       blurInput.value = preferences.photoBlur;
@@ -276,7 +311,7 @@
       }
       const { style, color, builtInStyle, recipient } = preferences;
       if (!photo && style === "custom") throw new Error("Custom wallpaper is missing");
-      return { style, color, builtInStyle, recipient, ...photoSettings(preferences), photo: photo ? await encodeBackupPhoto(photo) : null };
+      return { style, color, builtInStyle, recipient, ...displaySettings(preferences), photo: photo ? await encodeBackupPhoto(photo) : null };
     }
 
     async function restoreBackupAppearance({ photo, ...appearance }) {
@@ -324,6 +359,23 @@
         return;
       }
       saveAppearance({ [event.target.name]: event.target.value });
+    });
+
+    // Preview while dragging without re-rendering the avatar and wallpaper on every step.
+    transparency.addEventListener("input", () => {
+      applyTransparency(transparency.valueAsNumber);
+      showTransparency(transparency.valueAsNumber);
+    });
+    transparency.addEventListener("change", () => {
+      saveAppearance({ bubbleTransparency: {
+        ...preferences.bubbleTransparency, [preferences.style]: transparency.valueAsNumber,
+      } });
+    });
+    resetTransparency.addEventListener("click", () => {
+      const overrides = { ...preferences.bubbleTransparency };
+      delete overrides[preferences.style];
+      saveAppearance({ bubbleTransparency: overrides });
+      transparency.focus({ preventScroll: true });
     });
 
     toneInput.addEventListener("input", () => {

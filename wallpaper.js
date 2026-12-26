@@ -20,6 +20,7 @@
     const live = document.querySelector(".page > .custom-wallpaper");
     const preview = document.querySelector("#wallpaper-scene");
     const previewWallpaper = preview.querySelector(".custom-wallpaper");
+    const bubbleWallpaper = document.querySelector(".bubble-preview > .custom-wallpaper");
     const controls = Object.keys(limits).map((key) => ({
       key,
       input: document.querySelector("#wallpaper-" + key),
@@ -43,11 +44,13 @@
       const bounds = live.parentElement.getBoundingClientRect();
       if (!bounds.width || !bounds.height) return;
       renderWallpaper(live, bounds);
-      preview.style.setProperty("--wallpaper-viewport-ratio", bounds.width / bounds.height);
-      const previewBounds = preview.getBoundingClientRect();
-      if (previewBounds.width) {
-        previewWallpaper.style.setProperty("--wallpaper-preview-scale", previewBounds.width / bounds.width);
-        renderWallpaper(previewWallpaper, previewBounds);
+      for (const layer of [previewWallpaper, bubbleWallpaper]) {
+        layer.parentElement.style.setProperty("--wallpaper-viewport-ratio", bounds.width / bounds.height);
+        const previewBounds = layer.getBoundingClientRect();
+        if (previewBounds.width) {
+          layer.style.setProperty("--wallpaper-preview-scale", previewBounds.width / bounds.width);
+          renderWallpaper(layer, previewBounds);
+        }
       }
       for (const { key, input, value } of controls) {
         input.value = frame[key];
@@ -92,6 +95,7 @@
     const resize = new ResizeObserver(render);
     resize.observe(live.parentElement);
     resize.observe(preview);
+    resize.observe(bubbleWallpaper);
     return { update, setPhoto };
   }
 
